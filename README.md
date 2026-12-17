@@ -1,4 +1,4 @@
-# 明鉴自评 · 商业计划书 AI 自评平台（前端）
+# 基于智能体的学科竞赛项目赋能平台（前端）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
