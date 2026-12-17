@@ -460,9 +460,98 @@
   ::-webkit-scrollbar-thumb:hover{background:#a8bad9}
   ::selection{background:rgba(184,145,79,.20)}
 
+  /* ════════ 评审历史与版本对比 ════════ */
+  .history-shell{max-width:1180px;margin:0 auto;padding:28px 0 60px}
+  .history-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+  .history-stat{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 18px;box-shadow:0 2px 10px rgba(14,34,68,.04)}
+  .history-stat .lab{font-size:12px;color:var(--text-3);margin-bottom:6px}
+  .history-stat .val{font-size:26px;line-height:1.1;font-weight:700;color:var(--navy)}
+  .history-stat .val small{font-size:13px;font-weight:500;color:var(--text-3);margin-left:3px}
+  .history-stat .hint{font-size:11px;color:var(--text-3);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .history-toolbar{display:grid;grid-template-columns:minmax(220px,1.4fr) minmax(180px,1fr) minmax(150px,.8fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px}
+  .history-control{height:38px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);padding:0 12px;font-size:13px;outline:none;min-width:0}
+  .history-control:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(20,70,160,.08)}
+  .history-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);gap:18px;align-items:start}
+  .history-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px;color:var(--text-3);font-size:12px}
+  .history-list{display:flex;flex-direction:column;gap:12px}
+  .history-item{position:relative;background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 16px 14px;transition:border-color .18s,box-shadow .18s,transform .18s}
+  .history-item:hover{border-color:#b7c8e8;box-shadow:0 8px 22px rgba(14,34,68,.08);transform:translateY(-1px)}
+  .history-item.selected{border-color:var(--blue);box-shadow:0 0 0 2px rgba(20,70,160,.08)}
+  .history-item-top{display:flex;align-items:flex-start;gap:12px}
+  .history-check{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-3);cursor:pointer;flex-shrink:0;padding-top:2px;user-select:none}
+  .history-check input{accent-color:var(--blue);width:15px;height:15px;cursor:pointer}
+  .history-main{flex:1;min-width:0}
+  .history-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .history-title{font-size:15px;font-weight:700;color:var(--navy);line-height:1.45;word-break:break-word}
+  .history-subline{font-size:12px;color:var(--text-3);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .history-track-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--blue-light);color:var(--blue);font-size:11px;font-weight:600}
+  .history-latest-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#fff4d8;color:#9a6810;font-size:11px;font-weight:600}
+  .history-score{flex-shrink:0;text-align:right;min-width:62px}
+  .history-score b{display:block;font-size:25px;line-height:1;color:var(--blue)}
+  .history-score span{display:block;font-size:11px;color:var(--text-3);margin-top:4px}
+  .history-summary{font-size:12.5px;color:var(--text-2);line-height:1.65;margin:10px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .history-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+  .history-chip{font-size:11px;color:var(--text-3);border:1px solid #e6ebf3;border-radius:4px;padding:2px 7px;background:#fafbfd}
+  .history-actions{display:flex;gap:8px;flex-wrap:wrap;padding-left:26px}
+  .history-actions .btn{padding:6px 12px;font-size:12px}
+  .history-delete{color:#b33b3b}
+  .history-delete:hover{border-color:#d66;color:#c22;background:#fff7f7}
+  .history-empty{text-align:center;border:1px dashed #cfd8e6;border-radius:10px;background:#fff;padding:56px 20px;color:var(--text-3)}
+  .history-empty .icon{font-size:34px;margin-bottom:10px}
+  .history-empty b{display:block;color:var(--navy);font-size:15px;margin-bottom:6px}
+  .history-empty p{font-size:13px;line-height:1.7}
+
+  .compare-panel{position:sticky;top:92px;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 4px 18px rgba(14,34,68,.05)}
+  .compare-panel-head{padding:16px 18px;background:linear-gradient(180deg,#f6f8fc,#eef3fa);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .compare-panel-head h3{font-size:15px;font-weight:700;color:var(--navy)}
+  .compare-selection{padding:14px 18px;border-bottom:1px solid #edf1f7;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .compare-selection-text{font-size:12px;color:var(--text-3);line-height:1.6}
+  .compare-selection-text b{color:var(--blue)}
+  .compare-selection-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .compare-selection-actions .btn{padding:7px 12px;font-size:12px}
+  .compare-empty{padding:50px 24px;text-align:center;color:var(--text-3)}
+  .compare-empty .icon{font-size:36px;margin-bottom:12px}
+  .compare-empty b{display:block;font-size:14px;color:var(--navy);margin-bottom:7px}
+  .compare-empty p{font-size:12.5px;line-height:1.75}
+  .compare-result{padding:16px 18px 20px}
+  .compare-warning{font-size:12px;line-height:1.65;color:#8a5d11;background:#fff7e5;border:1px solid #f0d39c;border-radius:7px;padding:10px 12px;margin-bottom:12px}
+  .compare-hero{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;background:#f8fafd;border:1px solid #e7edf6;border-radius:9px;padding:14px;margin-bottom:14px}
+  .compare-version{min-width:0}
+  .compare-version .tag{font-size:11px;color:var(--text-3);margin-bottom:4px}
+  .compare-version .name{font-size:12.5px;font-weight:600;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .compare-version .score{font-size:27px;font-weight:700;color:var(--blue);line-height:1.2;margin-top:4px}
+  .compare-version .time{font-size:11px;color:var(--text-3);margin-top:3px}
+  .compare-arrow{text-align:center;color:var(--text-3);font-size:20px}
+  .compare-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:14px}
+  .compare-summary-item{border:1px solid #e7edf6;border-radius:8px;padding:10px;background:#fff}
+  .compare-summary-item .k{font-size:11px;color:var(--text-3);margin-bottom:5px}
+  .compare-summary-item .v{font-size:16px;font-weight:700;color:var(--navy);line-height:1.35;word-break:break-word}
+  .compare-summary-item .s{font-size:11px;color:var(--text-3);margin-top:4px}
+  .delta-up{color:#178252!important}
+  .delta-down{color:#c43b3b!important}
+  .delta-flat{color:var(--text-3)!important}
+  .compare-section-title{font-size:13px;font-weight:700;color:var(--navy);margin:15px 0 8px}
+  .compare-table-wrap{overflow:auto;border:1px solid var(--border);border-radius:8px}
+  table.compare-table{width:100%;border-collapse:collapse;min-width:390px}
+  table.compare-table th{font-size:11.5px;color:var(--text-3);font-weight:600;text-align:left;padding:9px 10px;background:#f6f8fc;border-bottom:1px solid var(--border);white-space:nowrap}
+  table.compare-table td{font-size:12px;color:var(--text-2);padding:9px 10px;border-bottom:1px solid #eef2f7;vertical-align:top}
+  table.compare-table tr:last-child td{border-bottom:none}
+  table.compare-table td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .compare-change-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .compare-change-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-size:12px;color:var(--text-2);padding:8px 10px;border:1px solid #e9eef5;border-radius:7px;line-height:1.55}
+  .compare-change-list b{color:var(--navy)}
+  .compare-change-list .change-val{white-space:nowrap;font-weight:700}
+  .compare-foot-note{font-size:11px;color:var(--text-3);line-height:1.65;margin-top:12px}
+
   @media(max-width:900px){
     .banner h1{font-size:30px;letter-spacing:2px}
     .banner-stats .s b{font-size:26px}
+    .history-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .history-toolbar{grid-template-columns:1fr 1fr}
+    .history-toolbar .history-search{grid-column:1/-1}
+    .history-layout{grid-template-columns:1fr}
+    .compare-panel{position:static}
+    .history-actions{padding-left:0}
   }
 
 </style>
@@ -479,6 +568,7 @@
     <div class="nav-links">
       <a href="javascript:go('home')" class="active" id="nav-home">首页</a>
       <a href="javascript:go('ai')" id="nav-ai">智能打分</a>
+      <a href="javascript:go('history')" id="nav-history">评审历史</a>
       <a href="javascript:go('forum')" id="nav-forum">论坛社区</a>
     </div>
     <div class="nav-right"><a class="btn-about" href="https://cy.ncss.cn/" target="_blank" rel="noopener">关于大赛 →</a></div>
@@ -584,7 +674,8 @@
     <div style="display:flex;justify-content:space-between;align-items:center;margin:22px 0 18px;flex-wrap:wrap;gap:10px">
       <div style="font-size:13px;color:var(--text-2)" id="report-title">—</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-line" onclick="go('ai')" style="padding:10px 18px">← 返回打分</button>
+        <button class="btn btn-line" onclick="go(reportReturnView)" id="report-back-btn" style="padding:10px 18px">← 返回打分</button>
+        <button class="btn btn-line" onclick="openHistory()" style="padding:10px 18px">🕘 评审历史</button>
         <button class="btn btn-blue" onclick="exportDocx()" id="report-export-btn" style="padding:10px 18px">📄 导出评审报告</button>
         <button class="btn btn-line" onclick="exportSheet()" id="sheet-export-btn" style="padding:10px 18px">📋 导出评分明细表</button>
       </div>
@@ -594,6 +685,86 @@
       <div style="font-size:40px;margin-bottom:12px">📭</div>
       <p style="font-size:15px">暂无评审结果</p>
       <p style="font-size:13px;margin-top:6px">请先到 <a href="javascript:go('ai')" style="color:var(--blue)">智能打分</a> 完成一次评审，再回来查看完整报告。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ 评审历史与版本对比 ════════ -->
+<div class="page" id="page-history">
+  <div class="page-banner">
+    <div class="page-banner-in">
+      <div class="crumbs"><a href="javascript:go('home')">首页</a> &gt; 评审历史</div>
+      <h1>评审历史与版本对比</h1>
+      <div class="meta">每次评审自动保存在当前浏览器，可回看报告、导出文档并比较修改前后的得分变化</div>
+    </div>
+  </div>
+  <div class="history-shell">
+    <div class="history-stats">
+      <div class="history-stat">
+        <div class="lab">历史记录</div>
+        <div class="val" id="history-stat-count">0<small>次</small></div>
+        <div class="hint">最多保留最近 30 次评审</div>
+      </div>
+      <div class="history-stat">
+        <div class="lab">最高得分</div>
+        <div class="val" id="history-stat-best">—</div>
+        <div class="hint" id="history-stat-best-title">暂无记录</div>
+      </div>
+      <div class="history-stat">
+        <div class="lab">平均得分</div>
+        <div class="val" id="history-stat-avg">—</div>
+        <div class="hint">按全部历史记录计算</div>
+      </div>
+      <div class="history-stat">
+        <div class="lab">最近一次</div>
+        <div class="val" id="history-stat-latest">—</div>
+        <div class="hint" id="history-stat-latest-time">暂无记录</div>
+      </div>
+    </div>
+
+    <div class="history-toolbar">
+      <input class="history-control history-search" id="history-search" type="search" placeholder="搜索作品名称、赛道或等级" oninput="renderHistory()">
+      <select class="history-control" id="history-track-filter" onchange="renderHistory()">
+        <option value="">全部赛道</option>
+      </select>
+      <select class="history-control" id="history-sort" onchange="renderHistory()">
+        <option value="newest">按时间：最新优先</option>
+        <option value="oldest">按时间：最早优先</option>
+        <option value="scoreDesc">按分数：从高到低</option>
+        <option value="scoreAsc">按分数：从低到高</option>
+      </select>
+      <button class="btn btn-line history-delete" type="button" onclick="clearReviewHistory()">清空历史</button>
+    </div>
+
+    <div class="history-layout">
+      <section>
+        <div class="history-list-head">
+          <span id="history-result-count">共 0 条记录</span>
+          <span>勾选两条记录进行版本对比</span>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </section>
+
+      <aside class="compare-panel">
+        <div class="compare-panel-head">
+          <h3>版本对比</h3>
+          <span class="history-chip">本地计算</span>
+        </div>
+        <div class="compare-selection">
+          <div class="compare-selection-text" id="compare-selection-text">已选择 <b>0 / 2</b> 条记录</div>
+          <div class="compare-selection-actions">
+            <button class="btn btn-line" type="button" onclick="clearHistorySelection()">取消选择</button>
+            <button class="btn btn-blue" type="button" id="compare-btn" onclick="compareSelectedHistory()" disabled>开始对比</button>
+          </div>
+        </div>
+        <div id="history-compare">
+          <div class="compare-empty">
+            <div class="icon">⇄</div>
+            <b>选择两个版本查看变化</b>
+            <p>在左侧历史记录中勾选两次评审，系统会按时间自动区分修改前与修改后，并计算总分、等级及维度变化。</p>
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
 </div>
@@ -674,7 +845,7 @@
         <li><b>网页报告页</b>：点得分卡的「查看完整评审报告」进入，含评分总览表、逐维度分项（小项｜满分｜得分｜得分点｜扣分点）、亮点、不足、改进建议、获奖潜力判断。</li>
         <li><b>导出评审报告（.docx）</b>：完整报告文档，含封面信息页、执行摘要、评分总览、分项评分、改进路线等。</li>
         <li><b>导出评分明细表（.docx）</b>：独立文档，逐小项展示得分点（证据）与扣分点，含总分汇总与档位判定。</li>
-        <li>报告保存在浏览器本地（localStorage），重新打分会覆盖上一份；换浏览器/设备不保留。</li>
+        <li>每次评审会保存在浏览器本地历史中，最多保留最近 30 份；可进入「评审历史」回看、导出或选择两份结果对比，换浏览器/设备不保留。</li>
       </ul>
     </div>
 
@@ -1392,7 +1563,7 @@ function go(view){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+view).classList.add('active');
   document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
-  const navMap={home:'nav-home',ai:'nav-ai',forum:'nav-forum',report:'nav-ai',guide:'nav-home',feedback:'nav-home',privacy:'nav-home',competitions:'nav-home',apply:'nav-home',rules:'nav-home',faq:'nav-home'};
+  const navMap={home:'nav-home',ai:'nav-ai',history:'nav-history',forum:'nav-forum',report:reportReturnView==='history'?'nav-history':'nav-ai',guide:'nav-home',feedback:'nav-home',privacy:'nav-home',competitions:'nav-home',apply:'nav-home',rules:'nav-home',faq:'nav-home'};
   const navEl = document.getElementById(navMap[view]);
   if(navEl) navEl.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
@@ -1752,11 +1923,15 @@ function renderAiResult(d){
 
   // 保存完整结果（供独立报告页与 Word 导出）
   const title = (lastFile && lastFile.name) ? lastFile.name.replace(/\.[^.]+$/, '') : '创新作品';
-  try{
-    localStorage.setItem('mj_last_report', JSON.stringify({
-      title: title, track: mjLastTrack, material: 'bp', result: d, time: new Date().toISOString()
-    }));
-  }catch(e){}
+  saveReviewRecord({
+    title: title,
+    track: mjLastTrack,
+    material: 'bp',
+    result: d,
+    time: new Date().toISOString(),
+    truncated: mjTruncInfo,
+    segmented: mjSegInfo
+  });
 
   // 打分页只展示「简洁得分卡」
   document.getElementById('ai-result-body').innerHTML = `
@@ -1785,8 +1960,512 @@ function renderAiResult(d){
   document.getElementById('ai-result').scrollIntoView({behavior:'smooth'});
 }
 
+const REVIEW_HISTORY_KEY = 'mj_review_history_v1';
+const ACTIVE_REPORT_KEY = 'mj_active_report_id';
+const MAX_REVIEW_HISTORY = 30;
+let selectedHistoryIds = [];
+let activeReportId = localStorage.getItem(ACTIVE_REPORT_KEY) || '';
+let reportReturnView = 'ai';
+
+function createHistoryId(){
+  return 'r-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+}
+
+function normalizeHistoryRecord(raw){
+  if(!raw || typeof raw !== 'object' || !raw.result || typeof raw.result !== 'object') return null;
+  const rawId = typeof raw.id === 'string' && /^[A-Za-z0-9_-]+$/.test(raw.id) ? raw.id : '';
+  const parsed = Date.parse(raw.time);
+  const time = Number.isFinite(parsed) ? new Date(parsed).toISOString() : new Date().toISOString();
+  return {
+    id: rawId || createHistoryId(),
+    title: String(raw.title || '创新作品').trim() || '创新作品',
+    track: String(raw.track || ''),
+    material: raw.material === 'ppt' ? 'ppt' : 'bp',
+    time: time,
+    result: raw.result,
+    truncated: raw.truncated || null,
+    segmented: Number(raw.segmented) || 0
+  };
+}
+
+function sortHistoryNewest(items){
+  return items.slice().sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+}
+
+function persistReviewHistory(items){
+  let candidate = sortHistoryNewest(items.map(normalizeHistoryRecord).filter(Boolean)).slice(0, MAX_REVIEW_HISTORY);
+  if(!candidate.length){
+    try{ localStorage.removeItem(REVIEW_HISTORY_KEY); }catch(e){}
+    return [];
+  }
+  while(candidate.length){
+    try{
+      localStorage.setItem(REVIEW_HISTORY_KEY, JSON.stringify(candidate));
+      return candidate;
+    }catch(e){
+      if(candidate.length === 1) break;
+      candidate = candidate.slice(0, Math.max(1, Math.ceil(candidate.length / 2)));
+    }
+  }
+  return [];
+}
+
+function syncLegacyLastReport(record){
+  try{
+    if(record){
+      localStorage.setItem('mj_last_report', JSON.stringify(record));
+      activeReportId = record.id;
+      localStorage.setItem(ACTIVE_REPORT_KEY, record.id);
+    }else{
+      localStorage.removeItem('mj_last_report');
+      localStorage.removeItem(ACTIVE_REPORT_KEY);
+      activeReportId = '';
+    }
+  }catch(e){}
+}
+
+function getReviewHistory(){
+  let rawList = [];
+  try{
+    const parsed = JSON.parse(localStorage.getItem(REVIEW_HISTORY_KEY) || '[]');
+    rawList = Array.isArray(parsed) ? parsed : [];
+  }catch(e){}
+  let list = sortHistoryNewest(rawList.map(normalizeHistoryRecord).filter(Boolean));
+
+  // 兼容旧版只保存 mj_last_report 的浏览器数据。
+  if(!list.length){
+    try{
+      const legacy = JSON.parse(localStorage.getItem('mj_last_report') || 'null');
+      const migrated = normalizeHistoryRecord(legacy);
+      if(migrated){
+        list = persistReviewHistory([migrated]);
+        if(list.length) syncLegacyLastReport(list[0]);
+      }
+    }catch(e){}
+  }
+
+  const validIds = new Set(list.map(item => item.id));
+  selectedHistoryIds = selectedHistoryIds.filter(id => validIds.has(id));
+  if(activeReportId && !validIds.has(activeReportId)) activeReportId = list.length ? list[0].id : '';
+  return list;
+}
+
+function getHistoryRecord(id){
+  if(!id) return null;
+  return getReviewHistory().find(item => item.id === id) || null;
+}
+
+function saveReviewRecord(raw){
+  const record = normalizeHistoryRecord(raw);
+  if(!record) return null;
+  const list = getReviewHistory().filter(item => item.id !== record.id);
+  list.unshift(record);
+  const persisted = persistReviewHistory(list);
+  if(persisted.length) syncLegacyLastReport(record);
+  if(document.getElementById('page-history')?.classList.contains('active')) renderHistory();
+  return record;
+}
+
 function getSavedReport(){
-  try{ return JSON.parse(localStorage.getItem('mj_last_report') || 'null'); }catch(e){ return null; }
+  const selected = getHistoryRecord(activeReportId);
+  if(selected) return selected;
+  const list = getReviewHistory();
+  if(list.length){
+    syncLegacyLastReport(list[0]);
+    return list[0];
+  }
+  return null;
+}
+
+function setActiveReport(id){
+  if(!id) return;
+  activeReportId = id;
+  try{ localStorage.setItem(ACTIVE_REPORT_KEY, id); }catch(e){}
+}
+
+function getTrackDisplayName(key){
+  const value = String(key || '');
+  const track = tracks.find(item => item.key === value || item.full === value || item.name === value);
+  return track ? track.full : (value || '未知赛道');
+}
+
+function formatHistoryDate(value){
+  const date = new Date(value);
+  if(!Number.isFinite(date.getTime())) return '时间未知';
+  return date.toLocaleString('zh-CN', {
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false
+  });
+}
+
+function buildHistoryTrackFilter(){
+  const select = document.getElementById('history-track-filter');
+  if(!select || select.options.length > 1) return;
+  tracks.forEach(track => {
+    const option = document.createElement('option');
+    option.value = track.key;
+    option.textContent = track.full;
+    select.appendChild(option);
+  });
+}
+
+function getFilteredHistory(all){
+  const keyword = (document.getElementById('history-search')?.value || '').trim().toLowerCase();
+  const trackKey = document.getElementById('history-track-filter')?.value || '';
+  const sort = document.getElementById('history-sort')?.value || 'newest';
+  let list = all.filter(item => {
+    if(trackKey && item.track !== trackKey) return false;
+    if(!keyword) return true;
+    const haystack = [
+      item.title,
+      getTrackDisplayName(item.track),
+      item.result.level || '',
+      item.result.summary || ''
+    ].join(' ').toLowerCase();
+    return haystack.includes(keyword);
+  });
+  if(sort === 'oldest'){
+    list.sort((a, b) => Date.parse(a.time) - Date.parse(b.time));
+  }else if(sort === 'scoreDesc'){
+    list.sort((a, b) => fmtNum(b.result.total) - fmtNum(a.result.total) || Date.parse(b.time) - Date.parse(a.time));
+  }else if(sort === 'scoreAsc'){
+    list.sort((a, b) => fmtNum(a.result.total) - fmtNum(b.result.total) || Date.parse(b.time) - Date.parse(a.time));
+  }else{
+    list.sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+  }
+  return list;
+}
+
+function renderHistoryStats(all){
+  const countEl = document.getElementById('history-stat-count');
+  const bestEl = document.getElementById('history-stat-best');
+  const bestTitleEl = document.getElementById('history-stat-best-title');
+  const avgEl = document.getElementById('history-stat-avg');
+  const latestEl = document.getElementById('history-stat-latest');
+  const latestTimeEl = document.getElementById('history-stat-latest-time');
+  if(!countEl) return;
+  countEl.innerHTML = all.length + '<small>次</small>';
+  if(!all.length){
+    bestEl.textContent = '—';
+    bestTitleEl.textContent = '暂无记录';
+    avgEl.textContent = '—';
+    latestEl.textContent = '—';
+    latestTimeEl.textContent = '暂无记录';
+    return;
+  }
+  const scores = all.map(item => fmtNum(item.result.total));
+  const best = all.slice().sort((a, b) => fmtNum(b.result.total) - fmtNum(a.result.total))[0];
+  const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
+  bestEl.textContent = fmtNum(best.result.total).toFixed(1);
+  bestTitleEl.textContent = best.title;
+  avgEl.textContent = average.toFixed(1);
+  latestEl.textContent = fmtNum(all[0].result.total).toFixed(1);
+  latestTimeEl.textContent = formatHistoryDate(all[0].time);
+}
+
+function renderHistory(){
+  buildHistoryTrackFilter();
+  const all = getReviewHistory();
+  renderHistoryStats(all);
+  const list = getFilteredHistory(all);
+  const countEl = document.getElementById('history-result-count');
+  const listEl = document.getElementById('history-list');
+  if(!listEl) return;
+  if(countEl) countEl.textContent = '共 ' + list.length + ' 条记录';
+  if(!all.length){
+    listEl.innerHTML = `
+      <div class="history-empty">
+        <div class="icon">🗂️</div>
+        <b>还没有评审历史</b>
+        <p>前往「智能打分」完成一次评审后，结果会自动保存在当前浏览器。</p>
+        <button class="btn btn-blue" type="button" onclick="go('ai')" style="margin-top:16px">开始 AI 智能评审</button>
+      </div>`;
+  }else if(!list.length){
+    listEl.innerHTML = `
+      <div class="history-empty">
+        <div class="icon">🔎</div>
+        <b>没有符合条件的记录</b>
+        <p>可调整搜索词、赛道筛选或排序方式。</p>
+      </div>`;
+  }else{
+    const latestId = all[0].id;
+    listEl.innerHTML = list.map(item => {
+      const result = item.result || {};
+      const isSelected = selectedHistoryIds.includes(item.id);
+      const workScore = result.work_score != null
+        ? `<span class="history-chip">作品水平分 ${fmtNum(result.work_score).toFixed(1)}</span>` : '';
+      const truncated = item.truncated
+        ? '<span class="history-chip">保头保尾截断</span>' : '';
+      const segmented = item.segmented
+        ? `<span class="history-chip">分段评审 ${Number(item.segmented)} 段</span>` : '';
+      return `
+        <article class="history-item ${isSelected ? 'selected' : ''}" data-history-id="${item.id}">
+          <div class="history-item-top">
+            <label class="history-check">
+              <input type="checkbox" data-history-check data-id="${item.id}" ${isSelected ? 'checked' : ''} onchange="toggleHistorySelection(this)">
+              对比
+            </label>
+            <div class="history-main">
+              <div class="history-title-row">
+                <div>
+                  <div class="history-title">${esc(item.title)}</div>
+                  <div class="history-subline">
+                    <span class="history-track-tag">${esc(getTrackDisplayName(item.track))}</span>
+                    ${item.id === latestId ? '<span class="history-latest-tag">最近一次</span>' : ''}
+                    <span>${esc(formatHistoryDate(item.time))}</span>
+                  </div>
+                </div>
+                <div class="history-score">
+                  <b>${fmtNum(result.total).toFixed(1)}</b>
+                  <span>${esc(result.level || '—')}</span>
+                </div>
+              </div>
+              <p class="history-summary">${fmtStr(result.summary)}</p>
+              <div class="history-meta-row">
+                <span class="history-chip">档位区间 ${esc(result.level_range || '—')}</span>
+                ${workScore}${truncated}${segmented}
+              </div>
+              <div class="history-actions">
+                <button class="btn btn-blue" type="button" onclick="showReport('${item.id}', true)">查看报告</button>
+                <button class="btn btn-line" type="button" onclick="exportHistoryDocx('${item.id}', this)">导出报告</button>
+                <button class="btn btn-line" type="button" onclick="exportHistorySheet('${item.id}', this)">导出明细</button>
+                <button class="btn btn-line history-delete" type="button" onclick="deleteReviewHistory('${item.id}')">删除</button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+  }
+  renderHistorySelectionState();
+}
+
+function renderHistorySelectionState(){
+  const existing = new Set(getReviewHistory().map(item => item.id));
+  selectedHistoryIds = selectedHistoryIds.filter(id => existing.has(id));
+  const text = document.getElementById('compare-selection-text');
+  const button = document.getElementById('compare-btn');
+  if(text) text.innerHTML = '已选择 <b>' + selectedHistoryIds.length + ' / 2</b> 条记录';
+  if(button) button.disabled = selectedHistoryIds.length !== 2;
+  document.querySelectorAll('.history-item').forEach(card => {
+    const selected = selectedHistoryIds.includes(card.dataset.historyId);
+    card.classList.toggle('selected', selected);
+    const checkbox = card.querySelector('[data-history-check]');
+    if(checkbox) checkbox.checked = selected;
+  });
+}
+
+function resetHistoryCompare(){
+  const box = document.getElementById('history-compare');
+  if(!box) return;
+  box.innerHTML = `
+    <div class="compare-empty">
+      <div class="icon">⇄</div>
+      <b>选择两个版本查看变化</b>
+      <p>在左侧历史记录中勾选两次评审，系统会按时间自动区分修改前与修改后，并计算总分、等级及维度变化。</p>
+    </div>`;
+}
+
+function toggleHistorySelection(input){
+  const id = input.dataset.id;
+  if(!id) return;
+  if(input.checked){
+    if(!selectedHistoryIds.includes(id)){
+      if(selectedHistoryIds.length >= 2){
+        input.checked = false;
+        alert('最多选择两条历史记录进行对比，请先取消一条。');
+        return;
+      }
+      selectedHistoryIds.push(id);
+    }
+  }else{
+    selectedHistoryIds = selectedHistoryIds.filter(item => item !== id);
+  }
+  renderHistorySelectionState();
+  resetHistoryCompare();
+}
+
+function clearHistorySelection(){
+  selectedHistoryIds = [];
+  renderHistorySelectionState();
+  resetHistoryCompare();
+}
+
+function historyDeltaHtml(value, suffix){
+  const rounded = Math.round(Number(value || 0) * 100) / 100;
+  const unit = suffix || '';
+  if(Math.abs(rounded) < 0.05) return '<span class="delta-flat">0' + unit + '</span>';
+  const cls = rounded > 0 ? 'delta-up' : 'delta-down';
+  const sign = rounded > 0 ? '+' : '';
+  return '<span class="' + cls + '">' + sign + rounded.toFixed(2).replace(/\.00$/, '') + unit + '</span>';
+}
+
+function compareSelectedHistory(){
+  if(selectedHistoryIds.length !== 2){
+    alert('请先勾选两条历史记录。');
+    return;
+  }
+  const records = selectedHistoryIds.map(getHistoryRecord).filter(Boolean);
+  if(records.length !== 2){
+    alert('部分历史记录已不存在，请重新选择。');
+    renderHistory();
+    return;
+  }
+  records.sort((a, b) => Date.parse(a.time) - Date.parse(b.time));
+  renderHistoryCompare(records[0], records[1]);
+}
+
+function renderHistoryCompare(before, after){
+  const box = document.getElementById('history-compare');
+  if(!box) return;
+  const a = before.result || {};
+  const b = after.result || {};
+  const aTotal = fmtNum(a.total);
+  const bTotal = fmtNum(b.total);
+  const totalDelta = bTotal - aTotal;
+  const sameTrack = before.track === after.track;
+  const aDims = Array.isArray(a.dims) ? a.dims : [];
+  const bDims = Array.isArray(b.dims) ? b.dims : [];
+  const aMap = new Map(aDims.map(dim => [String(dim.name || ''), dim]));
+  const bMap = new Map(bDims.map(dim => [String(dim.name || ''), dim]));
+  const dimNames = [];
+  aDims.concat(bDims).forEach(dim => {
+    const name = String(dim.name || '');
+    if(name && !dimNames.includes(name)) dimNames.push(name);
+  });
+
+  const dimRows = dimNames.map(name => {
+    const ad = aMap.get(name);
+    const bd = bMap.get(name);
+    const aScore = ad ? fmtNum(ad.score) : null;
+    const bScore = bd ? fmtNum(bd.score) : null;
+    const delta = aScore != null && bScore != null ? bScore - aScore : null;
+    return `<tr>
+      <td><b>${esc(name)}</b></td>
+      <td class="num">${aScore != null ? aScore.toFixed(1) + ' / ' + fmtNum(ad.full).toFixed(1) : '—'}</td>
+      <td class="num">${bScore != null ? bScore.toFixed(1) + ' / ' + fmtNum(bd.full).toFixed(1) : '—'}</td>
+      <td class="num">${delta == null ? '<span class="delta-flat">—</span>' : historyDeltaHtml(delta, ' 分')}</td>
+    </tr>`;
+  }).join('');
+
+  const subChanges = [];
+  aDims.forEach(ad => {
+    const bd = bMap.get(String(ad.name || ''));
+    if(!bd) return;
+    const bSubs = new Map((Array.isArray(bd.subdims) ? bd.subdims : []).map(item => [String(item.name || ''), item]));
+    (Array.isArray(ad.subdims) ? ad.subdims : []).forEach(as => {
+      const bs = bSubs.get(String(as.name || ''));
+      if(!bs) return;
+      const delta = fmtNum(bs.score) - fmtNum(as.score);
+      if(Math.abs(delta) >= 0.05){
+        subChanges.push({
+          dim: String(ad.name || ''),
+          name: String(as.name || ''),
+          before: fmtNum(as.score),
+          after: fmtNum(bs.score),
+          delta: delta
+        });
+      }
+    });
+  });
+  subChanges.sort((x, y) => Math.abs(y.delta) - Math.abs(x.delta));
+  const topChanges = subChanges.slice(0, 8);
+  const changesHtml = topChanges.length
+    ? `<ul class="compare-change-list">${topChanges.map(item => `
+        <li>
+          <span><b>${esc(item.dim)} · ${esc(item.name)}</b><br>${item.before.toFixed(1)} → ${item.after.toFixed(1)}</span>
+          <span class="change-val">${historyDeltaHtml(item.delta, ' 分')}</span>
+        </li>`).join('')}</ul>`
+    : '<div class="compare-empty" style="padding:26px 12px"><b>没有可比较的同名子项</b><p>两次评审可能属于不同赛道，或评分结果中没有同名子项。</p></div>';
+
+  const levelChange = String(a.level || '—') + ' → ' + String(b.level || '—');
+  const workDelta = a.work_score != null && b.work_score != null
+    ? historyDeltaHtml(fmtNum(b.work_score) - fmtNum(a.work_score), ' 分')
+    : '<span class="delta-flat">—</span>';
+
+  box.innerHTML = `
+    <div class="compare-result">
+      ${sameTrack ? '' : '<div class="compare-warning">两条记录属于不同赛道，评分维度与权重不同，仅建议比较同名维度的数字变化，不宜直接比较总分级差。</div>'}
+      <div class="compare-hero">
+        <div class="compare-version">
+          <div class="tag">修改前</div>
+          <div class="name" title="${esc(before.title)}">${esc(before.title)}</div>
+          <div class="score">${aTotal.toFixed(1)}</div>
+          <div class="time">${esc(formatHistoryDate(before.time))}</div>
+        </div>
+        <div class="compare-arrow">→</div>
+        <div class="compare-version" style="text-align:right">
+          <div class="tag">修改后</div>
+          <div class="name" title="${esc(after.title)}">${esc(after.title)}</div>
+          <div class="score">${bTotal.toFixed(1)}</div>
+          <div class="time">${esc(formatHistoryDate(after.time))}</div>
+        </div>
+      </div>
+      <div class="compare-summary-grid">
+        <div class="compare-summary-item">
+          <div class="k">总分变化</div>
+          <div class="v">${historyDeltaHtml(totalDelta, ' 分')}</div>
+          <div class="s">${aTotal.toFixed(1)} → ${bTotal.toFixed(1)}</div>
+        </div>
+        <div class="compare-summary-item">
+          <div class="k">等级变化</div>
+          <div class="v" style="font-size:14px">${esc(levelChange)}</div>
+          <div class="s">${sameTrack ? '同一赛道' : '不同赛道'}</div>
+        </div>
+        <div class="compare-summary-item">
+          <div class="k">作品水平分变化</div>
+          <div class="v">${workDelta}</div>
+          <div class="s">双轨评分可选字段</div>
+        </div>
+      </div>
+      <div class="compare-section-title">一级维度变化</div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead><tr><th>维度</th><th>修改前</th><th>修改后</th><th>变化</th></tr></thead>
+          <tbody>${dimRows || '<tr><td colspan="4">两次记录均未包含维度评分</td></tr>'}</tbody>
+        </table>
+      </div>
+      <div class="compare-section-title">变化最明显的子项</div>
+      ${changesHtml}
+      <p class="compare-foot-note">对比按两条记录的保存时间自动确定先后顺序，分数变化仅基于浏览器本地保存的评审结果，不代表官方复核结论。</p>
+    </div>`;
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function openHistory(){
+  renderHistory();
+  go('history');
+}
+
+function deleteReviewHistory(id){
+  const target = getHistoryRecord(id);
+  if(!target) return;
+  if(!confirm('确定删除《' + target.title + '》的评审历史吗？此操作只影响当前浏览器，无法恢复。')) return;
+  const list = getReviewHistory().filter(item => item.id !== id);
+  const persisted = persistReviewHistory(list);
+  selectedHistoryIds = selectedHistoryIds.filter(item => item !== id);
+  if(activeReportId === id){
+    if(persisted.length) syncLegacyLastReport(persisted[0]);
+    else syncLegacyLastReport(null);
+  }else if(persisted.length){
+    syncLegacyLastReport(persisted[0]);
+  }
+  resetHistoryCompare();
+  renderHistory();
+}
+
+function clearReviewHistory(){
+  const list = getReviewHistory();
+  if(!list.length){ alert('当前没有可清空的评审历史。'); return; }
+  if(!confirm('确定清空当前浏览器中的全部 ' + list.length + ' 条评审历史吗？此操作无法恢复。')) return;
+  try{
+    localStorage.removeItem(REVIEW_HISTORY_KEY);
+    localStorage.removeItem('mj_last_report');
+    localStorage.removeItem(ACTIVE_REPORT_KEY);
+  }catch(e){}
+  selectedHistoryIds = [];
+  activeReportId = '';
+  resetHistoryCompare();
+  renderHistory();
 }
 
 function buildReportHtml(saved){
@@ -1840,20 +2519,29 @@ function buildReportHtml(saved){
   `;
 }
 
-function showReport(){
-  const saved = getSavedReport();
+function showReport(reportId, fromHistory){
+  reportReturnView = fromHistory ? 'history' : 'ai';
+  const saved = reportId ? getHistoryRecord(reportId) : getSavedReport();
   const empty = document.getElementById('report-empty');
   const body = document.getElementById('report-body');
   if(!saved){
+    document.getElementById('report-back-btn').textContent = reportReturnView === 'history' ? '← 返回历史' : '← 返回打分';
+    document.getElementById('report-back-btn').setAttribute('onclick', 'go(reportReturnView)');
     empty.style.display = 'block';
     body.style.display = 'none';
     go('report');
     return;
   }
+  setActiveReport(saved.id);
   const d = saved.result;
+  const backButton = document.getElementById('report-back-btn');
+  if(backButton){
+    backButton.textContent = reportReturnView === 'history' ? '← 返回历史' : '← 返回打分';
+    backButton.setAttribute('onclick', 'go(reportReturnView)');
+  }
   document.getElementById('report-title').textContent =
-    '作品：《' + saved.title + '》 · ' + saved.track + ' · ' +
-    new Date(saved.time).toLocaleString('zh-CN');
+    '作品：《' + saved.title + '》 · ' + getTrackDisplayName(saved.track) + ' · ' +
+    formatHistoryDate(saved.time);
   document.getElementById('report-meta').textContent =
     '总分 ' + d.total + ' / 100 · ' + (d.level || '—') + '（' + (d.level_range || '—') + '）' +
     ((d.work_score!=null) ? ' · 作品水平分 ' + d.work_score : '');
@@ -1863,15 +2551,18 @@ function showReport(){
   go('report');
 }
 
-async function downloadReportFile(endpoint, fileSuffix, btnId){
-  const saved = getSavedReport();
+async function downloadReportFile(endpoint, fileSuffix, btnRef, reportId){
+  const saved = reportId ? getHistoryRecord(reportId) : getSavedReport();
   if(!saved){ alert('暂无评审结果，请先完成一次 AI 打分'); return; }
-  const btn = btnId ? document.getElementById(btnId) : null;
+  const btn = typeof btnRef === 'string' ? document.getElementById(btnRef) : (btnRef || null);
   const old = btn ? btn.textContent : '';
   if(btn){ btn.disabled = true; btn.textContent = '正在生成…'; }
   try{
     const resp = await apiPost(endpoint, {
-      title: saved.title, track: saved.track, material: saved.material || 'bp', result: saved.result
+      title: saved.title,
+      track: getTrackDisplayName(saved.track),
+      material: saved.material || 'bp',
+      result: saved.result
     }, 60000);
     if(!resp.ok){
       const j = await resp.json().catch(()=>({}));
@@ -1898,6 +2589,14 @@ function exportDocx(){
 
 function exportSheet(){
   return downloadReportFile('/api/export_sheet', '_评分明细表.docx', 'sheet-export-btn');
+}
+
+function exportHistoryDocx(id, btn){
+  return downloadReportFile('/api/export_docx', '_创新竞赛评审报告.docx', btn, id);
+}
+
+function exportHistorySheet(id, btn){
+  return downloadReportFile('/api/export_sheet', '_评分明细表.docx', btn, id);
 }
 
 // ═══ 论坛社区 · 示例数据（静态演示版） ═══
@@ -2052,6 +2751,8 @@ document.getElementById('forum-publish').addEventListener('click',()=>{
 renderForum('全部');
 
 buildAiTrackOptions();
+buildHistoryTrackFilter();
+renderHistory();
 
 </script>
 
